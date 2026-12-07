@@ -69,28 +69,28 @@ function InstagramReelCard({ video, index, shouldReduceMotion }) {
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/25 to-obsidian/65"
           />
 
-          <div className="absolute inset-0 flex flex-col justify-between p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2 text-[11px] text-ivory/85 sm:text-xs">
-              <span>{video.category}</span>
-              <span className="tabular-nums">{video.duration}</span>
+          <div className="absolute inset-0 flex flex-col justify-between p-2.5 sm:p-5">
+            <div className="flex items-center justify-between gap-1.5 text-[9px] leading-tight text-ivory/85 sm:gap-2 sm:text-xs">
+              <span className="truncate">{video.category}</span>
+              <span className="shrink-0 tabular-nums">{video.duration}</span>
             </div>
 
             <div className="flex justify-center">
               <span
                 aria-hidden="true"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/80 bg-obsidian/55 text-gold backdrop-blur-xs transition-colors duration-200 group-hover:bg-gold group-hover:text-obsidian sm:h-12 sm:w-12"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/80 bg-obsidian/55 text-gold backdrop-blur-xs transition-colors duration-200 group-hover:bg-gold group-hover:text-obsidian sm:h-12 sm:w-12"
               >
-                <Play className="ml-0.5 h-5 w-5 fill-current" />
+                <Play className="ml-0.5 h-4 w-4 fill-current sm:h-5 sm:w-5" />
               </span>
             </div>
 
             <div>
-              <h4 className="font-display text-sm font-semibold leading-snug text-ivory transition-colors group-hover:text-gold-hover sm:text-base">
+              <h4 className="font-display text-[11px] font-semibold leading-tight text-ivory transition-colors group-hover:text-gold-hover sm:text-base sm:leading-snug">
                 {video.title}
               </h4>
-              <p className="mt-2 inline-flex items-center gap-1 text-xs text-ivory/80 transition-colors group-hover:text-ivory">
+              <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-ivory/80 transition-colors group-hover:text-ivory sm:mt-2 sm:text-xs">
                 <span>Watch on Instagram</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
               </p>
             </div>
           </div>
@@ -309,7 +309,7 @@ export default function LiveStreamShowcase() {
             </a>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+          <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-6">
             {instagramVideos.map((video, index) => (
               <InstagramReelCard
                 key={video.id}

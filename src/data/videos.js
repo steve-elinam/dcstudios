@@ -46,6 +46,14 @@ export const instagramVideos = [
     thumbnailUrl: '/images/dc-gallery/on-set-cinematography.jpg',
     duration: '0:58',
   },
+  {
+    id: 'ig-reel-4',
+    title: 'Field Broadcast & Live Production Highlights',
+    category: 'Broadcast Coverage',
+    instagramUrl: 'https://www.instagram.com/dcreative_studios/',
+    thumbnailUrl: '/images/dc-gallery/visual-storytelling.jpg',
+    duration: '1:05',
+  },
 ];
 
 export const LIVESTREAM_EQUIPMENT_HIGHLIGHTS = [
