@@ -61,7 +61,7 @@ export const crewHighlights = [
       'From multi-camera church broadcasts to destination weddings, our core unit arrives coordinated in uniform, comms-linked, and ready to execute.',
     image: '/images/dc-gallery/studio-team.jpg',
     imageAlt: 'DCreative Studios core production team in studio uniform',
-    aspectClass: 'aspect-[5/4]',
+    aspectClass: 'aspect-[16/10]',
   },
   {
     id: 'dc-crew',
