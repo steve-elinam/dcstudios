@@ -12,13 +12,24 @@ function ScrollManager() {
   useEffect(() => {
     if (hash) {
       const targetId = hash.slice(1);
-      const element = document.getElementById(targetId);
-      if (element && typeof element.scrollIntoView === 'function') {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
+      const scrollToTarget = () => {
+        const element = document.getElementById(targetId);
+        if (element && typeof element.scrollIntoView === 'function') {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return true;
+        }
+        return false;
+      };
+
+      if (scrollToTarget()) {
+        return undefined;
       }
+
+      const frameId = requestAnimationFrame(scrollToTarget);
+      return () => cancelAnimationFrame(frameId);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
+    return undefined;
   }, [pathname, hash]);
 
   return null;

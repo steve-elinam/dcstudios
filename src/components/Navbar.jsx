@@ -36,6 +36,19 @@ export default function Navbar() {
 
   const closeMenu = () => setMobileMenuOpen(false);
 
+  const handleHashNavClick = (targetPath) => {
+    closeMenu();
+    const hashIndex = targetPath.indexOf('#');
+    if (hashIndex === -1) return;
+    const targetId = targetPath.slice(hashIndex + 1);
+    if (location.pathname === '/') {
+      const element = document.getElementById(targetId);
+      if (element && typeof element.scrollIntoView === 'function') {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-50 h-[72px] w-full bg-obsidian/85 backdrop-blur-md border-b transition-colors duration-200 ${
@@ -117,6 +130,7 @@ export default function Navbar() {
               <Link
                 key={item.to}
                 to={item.to}
+                onClick={() => handleHashNavClick(item.to)}
                 className={`relative text-sm font-medium transition-colors duration-200 ${
                   isSectionActive
                     ? 'text-ivory after:absolute after:right-0 after:-bottom-1.5 after:left-0 after:h-[1px] after:bg-gold'
@@ -132,6 +146,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             to="/#booking"
+            onClick={() => handleHashNavClick('/#booking')}
             className="btn-primary hidden h-10 px-5 text-sm md:inline-flex"
           >
             Book Now
@@ -186,7 +201,7 @@ export default function Navbar() {
                   <Link
                     key={item.to}
                     to={item.to}
-                    onClick={closeMenu}
+                    onClick={() => handleHashNavClick(item.to)}
                     className="border-b border-line py-4 font-display text-lg font-medium text-ivory transition-colors hover:text-gold-hover"
                   >
                     {item.label}
@@ -196,7 +211,7 @@ export default function Navbar() {
 
               <Link
                 to="/#booking"
-                onClick={closeMenu}
+                onClick={() => handleHashNavClick('/#booking')}
                 className="btn-primary mt-5 w-full justify-center"
               >
                 Book Now
